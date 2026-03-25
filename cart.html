@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cart</title>
+
+<style>
+body { font-family: Arial; margin:0; background:#fdf6f9;}
+nav { background:#ffb6c1; padding:15px; text-align:center;}
+nav a { margin:10px; color:white; text-decoration:none; font-weight:bold;}
+section { padding:50px; text-align:center;}
+
+input {
+  padding:10px;
+  width:250px;
+}
+
+button {
+  background:#ff69b4;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  cursor:pointer;
+}
+</style>
+
+<script>
+function loadCart(){
+  let total = localStorage.getItem("total") ? parseInt(localStorage.getItem("total")) : 0;
+  document.getElementById("total").innerText = "€" + total;
+}
+
+function checkout(){
+  alert("Payment Successful!");
+  localStorage.setItem("total", 0);
+  loadCart();
+}
+</script>
+
+</head>
+
+<body onload="loadCart()">
+
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">Cart</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<section>
+<h2>Your Cart</h2>
+
+<p>Total: <strong><span id="total">€0</span></strong></p>
+
+<h3>Checkout</h3>
+
+<input placeholder="Name"><br><br>
+<input placeholder="Card Number"><br><br>
+<input placeholder="Expiry Date"><br><br>
+<input placeholder="CVV"><br><br>
+
+<button onclick="checkout()">Pay Now</button>
+</section>
+
+</body>
+</html>
